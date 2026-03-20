@@ -1,0 +1,14 @@
+services:
+  zen2api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - ZEN_BASE_URL=https://opencode.ai/zen/v1
+      - ZEN_API_KEY=public
+      - AUTH_TOKEN=
+      - MODEL_REFRESH_INTERVAL=3600
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - HTTP_PROXY=${HTTP_PROXY:-}
+    restart: unless-stopped
